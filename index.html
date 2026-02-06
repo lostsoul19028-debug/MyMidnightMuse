@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Polu 💖</title>
+
+<style>
+/* --- Body & Container --- */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  padding: 20px;
+  max-width: 380px;
+  z-index: 2;
+}
+
+/* --- Sparkle Name --- */
+h1 {
+  font-size: 2.6rem;
+  margin: 0;
+}
+#sparkleName {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  animation: sparkle 2s infinite alternate;
+}
+@keyframes sparkle {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #fff, 0 0 40px #ff69b4; }
+}
+
+/* --- Circular Photo Slideshow --- */
+.slideshow {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  border: 4px solid white;
+  box-shadow: 0 0 25px rgba(255,255,255,0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: slide 10s infinite;
+}
+.slide-img:nth-child(1) { animation-delay: 0s; }
+.slide-img:nth-child(2) { animation-delay: 3.3s; }
+.slide-img:nth-child(3) { animation-delay: 6.6s; }
+
+@keyframes slide {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* --- Cake --- */
+.cake-container {
+  margin: 30px auto;
+  width: 200px;
+  position: relative;
+}
+.cake-base {
+  width: 200px;
+  height: 100px;
+  background: #ff6f91;
+  border-radius: 15px;
+  position: relative;
+}
+.frosting {
+  position: absolute;
+  top: -20px;
+  width: 200px;
+  height: 20px;
+  background: #ffe066;
+  border-radius: 15px 15px 0 0;
+}
+.candles .candle {
+  position: absolute;
+  top: -40px;
+  width: 15px;
+  height: 40px;
+  background: #fff;
+  border-radius: 3px;
+}
+.flame {
+  position: absolute;
+  top: -15px;
+  left: -5px;
+  width: 25px;
+  height: 25px;
+  background: orange;
+  border-radius: 50%;
+  animation: flicker 0.7s infinite alternate;
+}
+@keyframes flicker {
+  0% { transform: scale(1); opacity:1; }
+  50% { transform: scale(1.3); opacity:0.8; }
+  100% { transform: scale(1); opacity:1; }
+}
+
+/* --- Typing Message --- */
+#typing {
+  font-size: 1.15rem;
+  min-height: 120px;
+  margin-top: 20px;
+}
+#finalLine {
+  display: none;
+  font-size: 1.3rem;
+  margin-top: 14px;
+}
+
+/* --- Balloons --- */
+.balloon {
+  position: absolute;
+  background: pink;
+  border-radius: 50%;
+  width: 30px;
+  height: 40px;
+  opacity: 0.9;
+  animation: rise 6s linear infinite;
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: #d47;
+  left: 50%;
+  bottom: -10px;
+}
+@keyframes rise {
+  0% { transform: translateY(100vh); opacity:1;}
+  100% { transform: translateY(-30vh); opacity:0;}
+}
+
+/* --- Responsive --- */
+@media (max-width:500px) {
+  .slideshow { width:120px; height:120px; }
+  .cake-container { width:160px; }
+  .cake-base { height:80px; }
+  h1 { font-size:2rem; }
+  #typing { font-size:1rem; }
+}
+
+/* --- Tap to Play Overlay --- */
+#tapMusic {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:10;
+  cursor:pointer;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color:white;
+  font-size:1.6rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happyyy Birthday 🎉🎂💖</h1>
+  <div id="sparkleName">Disha 💕 (my Polu)</div>
+
+  <!-- Photo slideshow -->
+  <div class="slideshow">
+    <img src="photo1.jpg" alt="Polu Photo 1" class="slide-img">
+    <img src="photo2.jpg" alt="Polu Photo 2" class="slide-img">
+    <img src="photo3.jpg" alt="Polu Photo 3" class="slide-img">
+  </div>
+
+  <!-- Cake -->
+  <div class="cake-container">
+    <div class="cake-base">
+      <div class="frosting"></div>
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle" style="left:50px;"><div class="flame"></div></div>
+        <div class="candle" style="left:100px;"><div class="flame"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typing message -->
+  <div id="typing"></div>
+  <div id="finalLine">I choose you. In every life. Forever. 🌙💍</div>
+</div>
+
+<!-- Hidden YouTube clip -->
+<div style="display:none;">
+  <iframe
+    id="musicPlayer"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/j9yEL3B5Cvk?start=50&enablejsapi=1"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<!-- Mobile-friendly Tap to Play -->
+<div id="tapMusic">🎵 Tap anywhere to start the surprise!</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+// Typing animation
+const message = `Happyyy Birthday my loveee 💖🎉
+My Polu… my shona, my bacha, my life, my everything.
+You are my home, my peace, my noor-e-jahan ✨
+Your beauty is so adorable, inside and out; it melts my heart every single day.
+I feel blessed beyond words to have you in my life.
+Your role in my life is irreplaceable, inevitable, eternal.
+I want to spend my whole life loving you, choosing you, fighting for you.
+I’ll do everything, absolutely everything, to make you mine forever. 🌙❤️`;
+
+let i = 0;
+function typeText() {
+  if (i < message.length) {
+    document.getElementById("typing").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 45);
+  }
+}
+typeText();
+
+// Balloons auto
+setInterval(() => {
+  const b = document.createElement("div");
+  b.className = "balloon";
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.width = 20 + Math.random() * 20 + "px";
+  b.style.height = 30 + Math.random() * 20 + "px";
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 6000);
+}, 400);
+
+// --- YouTube Player for clip 0:50 - 1:05 ---
+let player;
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('musicPlayer', {
+    events: { 'onReady': onPlayerReady }
+  });
+}
+
+function onPlayerReady(event) {
+  const tapDiv = document.getElementById("tapMusic");
+  tapDiv.addEventListener('click', () => {
+    player.seekTo(50, true);
+    player.playVideo();
+    setTimeout(() => player.pauseVideo(), 15000);
+    tapDiv.style.display = 'none';
+  }, { once: true });
+}
+</script>
+
+</body>
+</html>
